@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", sans-serif;
+
+  --color-background: #f7f8fb;
+  --color-foreground: #14171f;
+  --color-card: #ffffff;
+  --color-card-foreground: #14171f;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #14171f;
+  --color-primary: #0f766e;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #eef2ff;
+  --color-secondary-foreground: #1e293b;
+  --color-muted: #eef1f6;
+  --color-muted-foreground: #647084;
+  --color-accent: #2563eb;
+  --color-accent-foreground: #ffffff;
+  --color-border: #dfe4ec;
+  --color-input: #cfd6e2;
+  --color-ring: rgba(15, 118, 110, 0.24);
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+
+  --radius: 0.5rem;
+  --shadow-panel: 0 20px 48px rgba(20, 23, 31, 0.08);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  .page-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .surface {
+    @apply rounded-[var(--radius)] border bg-card shadow-[var(--shadow-panel)];
+  }
+
+  .subtle-grid {
+    background-image:
+      linear-gradient(rgba(20, 23, 31, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 23, 31, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
