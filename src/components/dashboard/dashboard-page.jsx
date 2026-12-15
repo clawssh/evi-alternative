@@ -1,7 +1,7 @@
-import { DashboardShell } from "@/components/dashboard/dashboard-shell.jsx";
-import { DashboardOverview } from "@/components/dashboard/dashboard-overview.jsx";
+import { DashboardWorkspace } from "@/components/dashboard/dashboard-workspace.jsx";
 import { getCurrentUser } from "@/lib/auth.js";
 import { getDashboardData } from "@/lib/db.js";
+import { isComposioConfigured, syncComposioConnections } from "@/lib/composio.js";
 import { redirect } from "next/navigation";
 
 export async function DashboardPage() {
@@ -11,11 +11,11 @@ export async function DashboardPage() {
     redirect("/auth");
   }
 
-  const dashboard = getDashboardData(user.id);
+  await syncComposioConnections(user.id).catch(() => []);
+  const dashboard = {
+    ...getDashboardData(user.id),
+    composioConfigured: isComposioConfigured(),
+  };
 
-  return (
-    <DashboardShell user={dashboard.user}>
-      <DashboardOverview dashboard={dashboard} />
-    </DashboardShell>
-  );
+  return <DashboardWorkspace dashboard={dashboard} />;
 }

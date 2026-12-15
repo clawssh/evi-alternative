@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils.js";
 const statusStyles = {
   good: "border-emerald-200 bg-emerald-50 text-emerald-700",
   bad: "border-red-200 bg-red-50 text-red-700",
-  checking: "border-blue-200 bg-blue-50 text-blue-700",
-  unchecked: "border-slate-200 bg-slate-50 text-slate-700",
+  checking: "border-[#c9dddb] bg-[#eef7f6] text-primary",
+  unchecked: "border-zinc-200 bg-zinc-50 text-zinc-700",
 };
 
 function statusLabel(status) {
@@ -96,7 +96,7 @@ export function ProxySettingsCard({ proxy }) {
   };
 
   return (
-    <Card className="surface bg-white">
+    <Card className="glass-surface">
       <CardContent className="p-5 sm:p-6">
         <div className="mb-4 flex items-start justify-between gap-4">
           <div>
@@ -130,7 +130,7 @@ export function ProxySettingsCard({ proxy }) {
           </Button>
         </div>
 
-        <div className="mt-4 min-h-5 text-sm text-muted-foreground">
+        <div className="mt-4 min-h-5 rounded-lg border border-white/70 bg-white/46 px-3 py-2 text-sm text-muted-foreground backdrop-blur">
           {lastIp ? <span>Exit IP: {lastIp}</span> : null}
           {message ? <span className={lastIp ? "ml-3" : ""}>{message}</span> : null}
         </div>

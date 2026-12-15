@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { getSessionCookieOptions, SESSION_COOKIE, startSession } from "@/lib/auth.js";
-import { getOrCreateUser } from "@/lib/db.js";
+import { getSessionCookieOptions, SESSION_COOKIE, startSession, verifyPassword } from "@/lib/auth.js";
+import { getUserByEmail } from "@/lib/db.js";
 
 export const runtime = "nodejs";
 
@@ -14,9 +14,21 @@ export async function POST(request) {
     return NextResponse.json({ error: "Enter an email and password." }, { status: 400 });
   }
 
-  const user = getOrCreateUser(email);
+  const user = getUserByEmail(email);
+
+  if (!user || !verifyPassword(password, user.password_hash)) {
+    return NextResponse.json({ error: "Email or password is incorrect." }, { status: 401 });
+  }
+
   const token = startSession(user.id);
-  const response = NextResponse.json({ user });
+  const response = NextResponse.json({
+    user: {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      created_at: user.created_at,
+    },
+  });
 
   response.cookies.set(SESSION_COOKIE, token, getSessionCookieOptions());
   return response;

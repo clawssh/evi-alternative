@@ -9,6 +9,10 @@
     "start": "next start"
   },
   "dependencies": {
+    "@composio/core": "^0.13.1",
+    "@iconify-json/ri": "^1.2.10",
+    "@iconify-json/simple-icons": "^1.2.87",
+    "@iconify/react": "^6.0.2",
     "@radix-ui/react-slot": "^1.2.5",
     "@tailwindcss/postcss": "^4.3.1",
     "better-sqlite3": "^12.11.1",

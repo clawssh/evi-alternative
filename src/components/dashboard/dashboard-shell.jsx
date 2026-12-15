@@ -16,10 +16,10 @@ const navItems = [
 
 export function DashboardShell({ children, user }) {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="subtle-grid min-h-screen bg-background">
       <div className="grid min-h-screen lg:grid-cols-[16rem_1fr]">
-        <aside className="hidden border-r bg-white lg:flex lg:flex-col">
-          <div className="border-b p-5">
+        <aside className="hidden border-r border-white/70 bg-white/54 shadow-2xl shadow-black/5 backdrop-blur-2xl lg:flex lg:flex-col">
+          <div className="border-b border-white/70 p-5">
             <Link href="/">
               <BrandMark />
             </Link>
@@ -29,8 +29,8 @@ export function DashboardShell({ children, user }) {
               <Link
                 key={label}
                 className={cn(
-                  "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-                  active && "bg-slate-950 text-white hover:bg-slate-950 hover:text-white",
+                  "flex items-center gap-3 rounded-full px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/72 hover:text-foreground",
+                  active && "bg-black text-white shadow-sm shadow-black/10 hover:bg-black hover:text-white",
                 )}
                 href={href}
               >
@@ -39,13 +39,13 @@ export function DashboardShell({ children, user }) {
               </Link>
             ))}
           </nav>
-          <div className="border-t p-4">
+          <div className="border-t border-white/70 p-4">
             <SignOutButton className="w-full justify-start" />
           </div>
         </aside>
 
         <section className="min-w-0">
-          <header className="sticky top-0 z-20 border-b bg-white/90 backdrop-blur">
+          <header className="sticky top-0 z-20 border-b border-white/70 bg-white/62 backdrop-blur-2xl">
             <div className="flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
               <div className="lg:hidden">
                 <Link href="/">
@@ -60,7 +60,7 @@ export function DashboardShell({ children, user }) {
                 <Button variant="secondary" size="icon" aria-label="Notifications">
                   <Bell className="h-4 w-4" />
                 </Button>
-                <div className="hidden rounded-md border bg-white px-3 py-2 text-sm sm:block">{user?.email}</div>
+                <div className="hidden rounded-full border border-white/80 bg-white/66 px-3 py-2 text-sm shadow-sm shadow-black/5 backdrop-blur sm:block">{user?.email}</div>
               </div>
             </div>
           </header>

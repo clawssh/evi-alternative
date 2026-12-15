@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { getCurrentUser } from "@/lib/auth.js";
 import { getDashboardData } from "@/lib/db.js";
+import { isComposioConfigured, syncComposioConnections } from "@/lib/composio.js";
 
 export const runtime = "nodejs";
 
@@ -12,5 +13,9 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  return NextResponse.json(getDashboardData(user.id));
+  await syncComposioConnections(user.id).catch(() => []);
+  return NextResponse.json({
+    ...getDashboardData(user.id),
+    composioConfigured: isComposioConfigured(),
+  });
 }
